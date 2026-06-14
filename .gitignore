@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+*.local
+.DS_Store
+
+# Local editor / tooling config (machine-specific paths)
+.claude/
