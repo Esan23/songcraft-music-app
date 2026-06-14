@@ -18,7 +18,7 @@
 
 [[redirects]]
   from = "/api/status/*"
-  to = "/.netlify/functions/status?taskId=:splat"
+  to = "/.netlify/functions/status/:splat"
   status = 200
 
 # SPA fallback (must come last).
