@@ -32,6 +32,27 @@ Open http://localhost:5173.
 2. Click **Generate** — one task per genre, each yields 2 tracks.
 3. The app polls every 5s; a short stream appears in ~30–40s, full audio in ~2–3 min.
 
+## Deploying to Netlify
+
+Netlify is static hosting, so the Express proxy is replaced by **serverless
+functions** in production (`netlify/functions/`), wired up by `netlify.toml`:
+
+```
+/api/generate   → netlify/functions/generate.mjs
+/api/status/*   → netlify/functions/status.mjs
+```
+
+The build publishes `dist/`. **You must set the API key as an environment
+variable** in Netlify (it is never bundled into the front end):
+
+```bash
+# via the Netlify CLI (or set it in Site settings → Environment variables)
+netlify env:set SUNO_API_KEY your_suno_api_key_here
+```
+
+Then trigger a deploy. Without `SUNO_API_KEY` set, the functions return a 500
+and generation fails.
+
 ## Notes
 
 - `.env` is gitignored — never commit your API key.

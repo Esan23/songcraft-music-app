@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Keep the Suno API key server-side: /api/* is proxied to serverless functions,
+# mirroring the local Express proxy (server/index.js) used in dev.
+[[redirects]]
+  from = "/api/generate"
+  to = "/.netlify/functions/generate"
+  status = 200
+
+[[redirects]]
+  from = "/api/status/*"
+  to = "/.netlify/functions/status?taskId=:splat"
+  status = 200
+
+# SPA fallback (must come last).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
